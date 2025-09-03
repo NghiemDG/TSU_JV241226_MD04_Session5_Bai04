@@ -45,7 +45,9 @@ create procedure updateStudent(
     id_in int
 )
 begin
-    update students set name = name_in, email= email_in, birthday= birthday_in, averageMark=averageMark_in where id = id_in;
+    update students
+    set name = name_in, email= email_in, birthday= birthday_in, averageMark=averageMark_in
+    where id = id_in;
 end
 $$
 delimiter $$
@@ -60,6 +62,19 @@ delimiter $$
 delimiter $$
 create procedure deleteById(id_in int)
 begin
-    delete from students where id=id_in;
+    delete from students where id = id_in;
+end $$
+delimiter $$
+
+delimiter $$
+create procedure findByNameOrEmail(key_in varchar(100), sort_by bit)
+begin
+    declare keyWord varchar(100);
+    set keyWord = CONCAT('%', key_in, '%');
+    if sort_by = 0 then
+    select * from students where name like keyWord or email like keyWord order by id asc ;
+    else
+        select * from students where name like keyWord or email like keyWord order by id desc ;
+        end if ;
 end $$
 delimiter $$
