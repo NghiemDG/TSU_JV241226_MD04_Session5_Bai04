@@ -118,4 +118,36 @@ public class StudentRepository {
         }
         return rows > 0;
     }
+    public List<Student> findByNameOrEmail(String iputString, int sortBy) {
+        List<Student> students = new ArrayList<>();
+        Connection conn = null;
+        CallableStatement cstmt = null;
+        ResultSet rs = null;
+        try {
+            conn = Database.getConnection();
+            cstmt = conn.prepareCall("{call findByNameOrEmail(?,?)}");
+            cstmt.setString(1, iputString);
+            cstmt.setInt(2, sortBy);
+            rs = cstmt.executeQuery();
+            while (rs.next()) {
+                Student student = new Student();
+                student.setId(rs.getInt("id"));
+                student.setStudentName(rs.getString("name"));
+                student.setEmail(rs.getString("email"));
+                String birthdayStr = rs.getString("birthday");
+                if (birthdayStr != null && !birthdayStr.isEmpty()) {
+                    student.setBirthday(LocalDate.parse(birthdayStr));
+                } else {
+                    student.setBirthday(null);
+                }
+                student.setAvgMark(rs.getFloat("averageMark"));
+                students.add(student);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            Database.closeConnection(conn, cstmt);
+        }
+        return students;
+    }
 }

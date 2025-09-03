@@ -31,4 +31,8 @@ public class StudentService {
     public void deleteStudent(int id) {
         studentRepository.deleteById(id);
     }
+
+    public List<Student> getStudentsByNameOrEmail(String key, int sortBy) {
+        return studentRepository.findByNameOrEmail(key, sortBy);
+    }
 }

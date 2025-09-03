@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.*;
 import ra.md4_session5_ex01.model.Student;
 import ra.md4_session5_ex01.service.StudentService;
 
+import java.util.List;
+
 @Controller
 @RequestMapping("/students")
 
@@ -50,5 +52,13 @@ public class StudentController {
     public String deleteStudent(@PathVariable int id) {
         studentService.deleteStudent(id);
         return "redirect:/students";
+    }
+    @GetMapping("/search")
+    public String search(@RequestParam("keyWord") String keyWord, @RequestParam("sortBy") int sortBy, Model model) {
+        List<Student> students = studentService.getStudentsByNameOrEmail(keyWord, sortBy);
+        model.addAttribute("students", students);
+        model.addAttribute("keyWord", keyWord);
+        model.addAttribute("sortBy", sortBy);
+        return "list";
     }
 }

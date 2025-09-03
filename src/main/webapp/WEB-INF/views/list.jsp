@@ -19,15 +19,14 @@
 <div class="container">
     <h1 class="title">Danh Sách Sinh Viên</h1>
 
-    <div class="search-section">
-        <input type="text" class="search-input" placeholder="Tìm kiếm...">
-        <select class="filter-select">
-            <option value="">Giới tính</option>
-            <option value="nam">Nam</option>
-            <option value="nu">Nữ</option>
+    <form action="/students/search" method="get" class="search-section">
+        <input name="keyWord" type="text" class="search-input" value="${keyWord}" placeholder="Tìm kiếm...">
+        <select name="sortBy" class="filter-select">
+            <option value="0" <c:if test="${sortBy==0}">selected</c:if>>Tăng dần</option>
+            <option value="1" <c:if test="${sortBy==1}">selected</c:if>>Giảm dần</option>
         </select>
-        <button class="search-btn">Lọc</button>
-    </div>
+        <button type="submit" class="search-btn">Lọc</button>
+    </form>
 
     <div class="table-container">
         <table class="student-table">
